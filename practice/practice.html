@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Character Mode practice</title>
+<link rel="icon" href="../icons/48.png"><link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<header><img src="../icons/128.png" alt=""><h1>Main Character Mode</h1><p>Only you can see this page. Your video stays on this computer.</p></header>
+<main>
+  <section class="stage-col" aria-label="Your camera">
+    <div class="stage" id="stage">
+      <canvas id="skeleton" hidden></canvas>
+      <div class="start" id="start"><p id="startText">Learn the eight gestures here before you use them in a call.</p><button id="go" class="big">Turn on camera</button></div>
+      <div class="count" id="count" hidden></div>
+      <p class="caption" id="caption" role="status" hidden></p>
+    </div>
+    <div class="controls">
+      <button id="capture" class="main" disabled>Capture clean background</button>
+      <button id="normal" disabled>Back to normal</button>
+    </div>
+    <div class="settings" aria-label="Settings">
+      <label>Vanish after each power <input type="checkbox" id="vanish"></label>
+      <label>Come back <select id="back"><option value="0">When I use a power</option><option value="3">After 3 seconds</option><option value="6">After 6 seconds</option><option value="12">After 12 seconds</option></select></label>
+      <label>Gesture hold <select id="hold"><option value="0.7">Quick</option><option value="1">Normal</option><option value="1.6">Deliberate</option></select></label>
+      <label>Show hand tracking <input type="checkbox" id="lines"></label>
+    </div>
+    <section class="meet">
+      <h2>Use it in Google Meet</h2>
+      <ol>
+        <li>Open or refresh a Meet tab and turn your camera on.</li>
+        <li>Click the floating mask button, then capture a clean background there too.</li>
+        <li>Make a gesture, pick a power, or hold Alt+Shift and press 1 to 8.</li>
+      </ol>
+      <p>Turn off Meet's own blur and backgrounds, because they cut up the effects. Settings on this page apply in Meet as well.</p>
+    </section>
+  </section>
+  <section class="powers" aria-labelledby="ph"><h2 id="ph">Powers</h2><p>Click one to play it. The line fills as your gesture is recognised, and the switch turns that gesture on or off.</p><ul id="list"></ul></section>
+</main>
+<script src="../src/powers.js"></script><script src="../src/ui/hands-art.js"></script><script src="../src/gestures.js"></script>
+<script src="../src/effects.js"></script><script src="../src/pipeline.js"></script><script src="practice.js"></script>
+</body>
+</html>

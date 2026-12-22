@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Main Character Mode",
+  "version": "1.2.0",
+  "description": "Eight hand-gesture superpowers for your Google Meet camera, each with its own way to vanish. Runs entirely in your browser.",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Open the practice page", "default_icon": { "16": "icons/16.png", "48": "icons/48.png" } },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["src/powers.js", "src/gestures.js", "src/effects.js", "src/pipeline.js", "src/page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["src/ui/powers.js", "src/ui/hands-art.js", "src/ui/bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["engine/engine.html"], "matches": ["https://meet.google.com/*"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" }
+}
